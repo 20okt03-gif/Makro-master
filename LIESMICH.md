@@ -1,4 +1,4 @@
-# Makro-Master 8.1
+# Makro-Master 8.2
 
 Ein visueller Makro-Editor für Windows. Jeder Arbeitsschritt bekommt eine
 eigene Nummer (001, 002, 003 …) und wird genau in dieser Reihenfolge
@@ -6,7 +6,13 @@ abgearbeitet – vergleichbar mit einer Konstruktionshistorie in einem
 CAD-Programm. Schritte lassen sich einzeln anwählen, ändern, verschieben,
 deaktivieren und testen.
 
-**Neu in Version 8.1**
+**Neu in Version 8.2**
+
+* **Hauptschlüssel zum Entwickeln**: ein Schlüssel, der auf jedem Gerät passt.
+  Solange er benutzt wird, steht überall **„Debug-Freischaltung"** statt
+  „Freigeschaltet" – damit man es nicht verwechselt
+
+**Aus Version 8.1**
 
 * Das Programm lässt sich jetzt als **fertige `.exe`** ausliefern – Käufer
   brauchen kein Python mehr. Der Bauordner enthält alles dafür, ein
@@ -583,6 +589,33 @@ Neue Geräte-ID schicken, neuen Schlüssel bekommen – das kostet nichts.
 Die Geräte-ID ist ein Hash aus Merkmalen deines Rechners. Aus ihr lässt sich
 weder dein Name noch deine Hardware zurückrechnen, und sie verlässt deinen
 Rechner nur, wenn du sie selbst irgendwo einträgst.
+
+### Hauptschlüssel zum Entwickeln
+
+Im Quelltext steht ganz oben:
+
+```python
+DEBUG_SCHLUESSEL = "ICHHABEKEINGELDFUERPREMIUM"
+```
+
+Dieser eine Schlüssel passt auf **jedem** Gerät. Er ist zum Ausprobieren da –
+damit man die acht Premium-Schritte testen kann, ohne sich selbst einen
+Schlüssel auszustellen. Groß- und Kleinschreibung, Bindestriche und
+Leerzeichen sind egal.
+
+Damit er nicht unbemerkt aktiv bleibt, ist er überall gekennzeichnet: In der
+Kopfleiste steht **„★ Debug-Freischaltung"** in Rot statt „★ Premium", im
+Premium-Fenster und in den Einstellungen dasselbe, und beim Start schreibt das
+Protokoll eine Warnung.
+
+> **Vor dem Verkaufen abschalten.** Die Zeichenkette steht im Quelltext und
+> lässt sich auch aus der fertigen `.exe` herauslesen (`strings
+> Makro_Master.exe`, zwei Minuten Arbeit). Wer sie kennt, hat Premium umsonst,
+> auf jedem Rechner. Setz vor dem Verkauf entweder `DEBUG_SCHLUESSEL = ""` –
+> das schaltet die Hintertür ganz ab – oder ersetze den Text durch eine lange
+> zufällige Zeichenkette, die nur du kennst.
+
+---
 
 ### Ehrlich zur Sicherheit
 
